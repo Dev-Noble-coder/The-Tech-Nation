@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Brand */
+  --color-green-950: var(--green-950);
+  --color-green-900: var(--green-900);
+  --color-green-800: var(--green-800);
+  --color-green-700: var(--green-700);
+  --color-emerald: var(--emerald);
+  --color-emerald-hover: var(--emerald-hover);
+  --color-polar: var(--polar);
+  --color-polar-200: var(--polar-200);
+  --color-berry: var(--berry);
+  --color-gold: var(--gold);
+
+  /* Neutral */
+  --color-fg-heading: var(--fg-heading);
+  --color-fg-body: var(--fg-body);
+  --color-fg-caption: var(--fg-caption);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  /* shadcn semantic tokens */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * The Tech Nation palette: Brunswick Green (#0C4137), Emerald (#08D6A0) and Polar (#E6FBF6),
+ * with a deeper green for the hero and footer. Light only.
+ */
+:root {
+  --green-950: #06231d;
+  --green-900: #0c4137; /* Brunswick Green */
+  --green-800: #125446;
+  --green-700: #1b6b5a;
+  --emerald: #08d6a0;
+  --emerald-hover: #06c091;
+  --polar: #e6fbf6;
+  --polar-200: #c9f2e6;
+
+  /* Festive accents: only for the seasonal touches, never for text or UI. */
+  --berry: #e5484d;
+  --gold: #f5b83d;
+
+  --fg-heading: #0a1f1b;
+  --fg-body: #41524e;
+  --fg-caption: #7a8b87;
+  --line: #e1ebe8;
+  --surface: #f5f9f8;
+  --white: #ffffff;
+
+  --background: var(--white);
+  --foreground: var(--fg-heading);
+  --card: var(--white);
+  --card-foreground: var(--fg-heading);
+  --popover: var(--white);
+  --popover-foreground: var(--fg-heading);
+  --primary: var(--green-900);
+  --primary-foreground: var(--white);
+  --secondary: var(--polar);
+  --secondary-foreground: var(--green-900);
+  --muted: var(--surface);
+  --muted-foreground: var(--fg-caption);
+  --accent: var(--polar);
+  --accent-foreground: var(--green-900);
+  --destructive: #d92d20;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--green-700);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-background type-body text-fg-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-fg-heading;
+  }
+  ::selection {
+    @apply bg-emerald text-green-950;
+  }
+}
+
+/* The logo hat's little shake, on hover. */
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -12deg;
+  }
+  75% {
+    rotate: 10deg;
+  }
+}
+
+/* Lights on a string, blinking out of step. */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Snow and confetti drifting down the hero. */
+@keyframes fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(var(--spin, 360deg));
+  }
+}
+
+/*
+ * Type roles. Every piece of text uses one role, e.g. <h2 className="type-section">, instead of
+ * mixing size/weight/leading classes. `cn` (src/lib/utils.ts) knows a role replaces those classes;
+ * keep its `typeRoles` list in sync with this one.
+ */
+
+/* The hero headline */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: 3.5rem; /* 56px */
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  @media (width >= 40rem) {
+    font-size: 5.5rem; /* 88px */
+  }
+  @media (width >= 80rem) {
+    font-size: 7.5rem; /* 120px */
+  }
+}
+
+/* Section headings */
+@utility type-section {
+  font-family: var(--font-heading);
+  font-size: 2.25rem; /* 36px */
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  @media (width >= 48rem) {
+    font-size: 3.5rem; /* 56px */
+  }
+}
+
+/* Big figures */
+@utility type-stat {
+  font-family: var(--font-heading);
+  font-size: 3rem; /* 48px */
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  @media (width >= 48rem) {
+    font-size: 4.5rem; /* 72px */
+  }
+}
+
+/* Card titles */
+@utility type-title {
+  font-family: var(--font-heading);
+  font-size: 1.375rem; /* 22px */
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Schedule items, FAQ questions, names */
+@utility type-title-sm {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Section intros */
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Buttons and nav links */
+@utility type-button {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Eyebrows, tags and small meta, in mono caps */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Times and figures inside text */
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}

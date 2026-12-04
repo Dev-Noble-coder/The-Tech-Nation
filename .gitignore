@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+*.tsbuildinfo
+/coverage
+
+# env files
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# editor / OS
+.DS_Store
+.idea
+
+# tooling caches / local settings
+.tanstack/
+.claude/settings.local.json
